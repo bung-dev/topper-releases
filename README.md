@@ -17,7 +17,7 @@ Topper (Transport Hopper) is a Windows desktop app for SAP Integration Suite. It
 
 ![One transport from start to finish: route, packages, artifacts, preview, confirmation, running job, result](assets/demo.gif)
 
-One transport from start to finish. The screens are from the app, with sample data. The interface is in Korean.
+One transport from start to finish. The screens are from the app, with sample data. The interface is in Korean, and the labels this page mentions are listed under [Labels in the app](#labels-in-the-app).
 
 ## Quick start
 
@@ -44,8 +44,8 @@ Moving integration content by hand means exporting and importing each artifact, 
 
 ## What it does
 
-- **Keep PRD's externalized parameters, or overwrite them with DEV's.** When you transport an iFlow you changed in DEV, everything inside it, such as mappings, adapters and content modifiers, is replaced by the DEV version. For the externalized parameters you pick one of two policies: *Copy source* (원본 복사, the default) overwrites them with the DEV values, and *Preserve target* (대상 보존) keeps the values already set in PRD. The preview lists the value each parameter will end up with. Under *Preserve target*, a parameter whose DEV value changed since the last transport still follows DEV.
-- **Deploy right after the transport.** Turn on *이관 뒤 배포* (deploy after transport) in the confirmation dialog, and Topper deploys what it uploaded through the tenant's API and waits until each deployment has started, failed or timed out. You do not have to open the tenant and press Deploy for each artifact.
+- **Keep PRD's externalized parameters, or overwrite them with DEV's.** When you transport an iFlow you changed in DEV, everything inside it, such as mappings, adapters and content modifiers, is replaced by the DEV version. For the externalized parameters you pick one of two policies: *Copy source* (the default) overwrites them with the DEV values, and *Preserve target* keeps the values already set in PRD. The preview lists the value each parameter will end up with. Under *Preserve target*, a parameter whose DEV value changed since the last transport still follows DEV.
+- **Deploy right after the transport.** Turn on *Deploy after transport* in the confirmation dialog, and Topper deploys what it uploaded through the tenant's API and waits until each deployment has started, failed or timed out. You do not have to open the tenant and press Deploy for each artifact.
 - **A failed deployment comes with the tenant's error message.** When an iFlow fails to deploy, Topper reads the error from the tenant and shows it with that artifact's result.
 - Moves iFlows, script collections, message mappings and value mappings.
 - Previews a transport first: which artifacts are new, changed or unchanged, whether the target package exists, and which value each externalized parameter would end up with.
@@ -68,11 +68,11 @@ Moving integration content by hand means exporting and importing each artifact, 
 
 ![An iFlow in the target tenant's Manage Integration Content after a transport with deploy turned on](assets/deployed.png)
 
-An iFlow in the target tenant after a transport with *이관 뒤 배포* turned on. *Deployed By* starts with `sb-`, the client of the service key registered in Topper, so the deployment came from Topper and not from the tenant's web UI. Names, IDs, the version and the rest of the client ID are masked.
+An iFlow in the target tenant after a transport with *Deploy after transport* turned on. *Deployed By* starts with `sb-`, the client of the service key registered in Topper, so the deployment came from Topper and not from the tenant's web UI. Names, IDs, the version and the rest of the client ID are masked.
 
 ## When to use which option
 
-Moving an iFlow comes down to two choices: the policy for externalized parameters on the preview screen (*원본 복사* Copy source, or *대상 보존* Preserve target), and the *이관 뒤 배포* (deploy after transport) switch in the confirmation dialog.
+Moving an iFlow comes down to two choices: the policy for externalized parameters on the preview screen (*Copy source* or *Preserve target*), and the *Deploy after transport* switch in the confirmation dialog.
 
 | Situation | Parameter policy | Deploy after transport |
 |---|---|---|
@@ -83,10 +83,27 @@ Moving an iFlow comes down to two choices: the policy for externalized parameter
 
 ![The preview screen. The panel on the right lists the incoming value of each externalized parameter](assets/preview.png)
 
-- **Read the "들어갈 값" (incoming value) column in the preview before you transport.** A row where it differs from the *대상* (target) column is a parameter this transport will change in PRD. Under *Preserve target* that still happens for a parameter whose DEV value changed since the last transport, so a value you changed only for testing in DEV shows up here.
+- **Read the "Incoming value" column in the preview before you transport.** A row where it differs from the *Target* column is a parameter this transport will change in PRD. Under *Preserve target* that still happens for a parameter whose DEV value changed since the last transport, so a value you changed only for testing in DEV shows up here.
 - **"Since the last transport" means the history on this PC.** The history is stored locally, per PC. If the same iFlow is transported from several PCs, each one compares against its own last transport. It is safer to run the transports to PRD from one PC.
-- **When a deployment fails,** open the error detail of that artifact in the result, read the tenant's message, fix the cause and send only that artifact again with *실패분 다시 이관* (retry the failed ones).
-- **When a result says "구성 값 일부가 원본 값으로 남음",** the iFlow was uploaded but not every PRD value was put back. It has not been deployed. Check the values in the tenant before you deploy it.
+- **When a deployment fails,** open the error detail of that artifact in the result, read the tenant's message, fix the cause and send only that artifact again with *Retry the failed ones*.
+- **When a result says "some configuration values were left at the source value",** the iFlow was uploaded but not every PRD value was put back. It has not been deployed. Check the values in the tenant before you deploy it.
+
+## Labels in the app
+
+The interface is in Korean. This page uses English names for its labels. This is how they read in the app.
+
+| On this page | In the app |
+|---|---|
+| Copy source | 원본 복사 |
+| Preserve target | 대상 보존 |
+| Incoming value | 들어갈 값 |
+| Target | 대상 |
+| Deploy after transport | 이관 뒤 배포 |
+| Retry the failed ones | 실패분 다시 이관 |
+| Some configuration values were left at the source value | 구성 값 일부가 원본 값으로 남음 |
+| New version | 새 버전 |
+| Restart | 다시 시작 |
+| Install on close | 닫을 때 설치 |
 
 ## FAQ
 
@@ -114,10 +131,10 @@ Topper connects to your tenants and, to check for updates, to GitHub. There is n
 <details>
 <summary>How do updates work?</summary>
 
-Topper checks for a new version when it starts. When one is ready, a **새 버전** (new version) chip appears at the top of the window.
+Topper checks for a new version when it starts. When one is ready, a **New version** chip appears at the top of the window.
 
-- **다시 시작** (Restart) installs it now.
-- **닫을 때 설치** (Install on close) installs it the next time you close Topper.
+- **Restart** installs it now.
+- **Install on close** installs it the next time you close Topper.
 
 The database is backed up before every update. Topper installs an update only if the release feed carries a valid signature and the downloaded package matches the checksum in that feed.
 
