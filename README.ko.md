@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="https://img.shields.io/badge/Topper-releases-1D4ED8?style=for-the-badge" alt="Topper releases">
+# Topper
 
-# Topper Releases
+**SAP Cloud Integration 콘텐츠를 다른 테넌트로 옮겨 주는 앱 — 결과를 먼저 보고, 한 번에 옮기세요.**
 
-**Topper 설치 파일과 업데이트 목록 — SAP Cloud Integration 패키지를 테넌트 사이에 옮기는 Windows 데스크톱 앱입니다.**
+[![내려받기](https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&style=for-the-badge&label=%EB%82%B4%EB%A0%A4%EB%B0%9B%EA%B8%B0&color=1D4ED8)](https://github.com/bung-dev/topper-releases/releases)
 
-[![Latest release](https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&style=flat-square&label=latest)](https://github.com/bung-dev/topper-releases/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D4?style=flat-square&logo=windows)](#요구-사항)
-[![Signed feed](https://img.shields.io/badge/update%20feed-Ed25519%20signed-16A34A?style=flat-square)](#업데이트-방식)
+Windows 10 · 11 &nbsp;|&nbsp; 관리자 권한 없이 설치 &nbsp;|&nbsp; 자동 업데이트
 
 [English](README.md) · **한국어**
 
@@ -16,76 +14,62 @@
 
 ---
 
-이 저장소에는 **릴리스 파일만** 있습니다. 릴리스는 Topper 소스에서 자동으로 빌드·패키징·서명되어 올라오며, 여기서 손으로 고치는 것은 없습니다.
+## Topper는 무엇인가요?
 
-## 내려받기
+**SAP Integration Suite(Cloud Integration)**에서 통합을 만들어 보셨다면 이 과정을 아실 겁니다. DEV에서 만든 것을 QA로, 다시 운영(PRD)으로 옮겨야 합니다. 손으로 하면 iFlow, 매핑, 스크립트를 하나씩 내보내고 가져오고, 설정을 맞추고, 배포하고, 빠뜨린 게 없길 바라야 합니다.
 
-**[Releases](https://github.com/bung-dev/topper-releases/releases)**에서 버전을 고르세요.
+**Topper가 그 일을 대신 해 줍니다.** 어디서 어디로 무엇을 옮길지 고르면, 무엇이 바뀔지 먼저 보여 주고, 한 번에 옮긴 뒤 항목마다 결과를 알려 줍니다.
 
-| 채널 | 태그 | 설치 파일 | 용도 |
-|---|---|---|---|
-| **Stable** | `v<x.y.z>` | `TopperApp-stable-Setup.exe` | 일반 사용 |
-| **Beta** | `v<x.y.z>-beta.<n>` (pre-release) | `TopperApp-beta-Setup.exe` | 새 버전 미리 써 보기 |
+## 누구를 위한 앱인가요?
 
-한 채널에서 설치한 앱은 그 채널의 업데이트만 받습니다.
+- DEV, QA, PRD 사이에서 패키지를 자주 옮기는 **통합 개발자와 운영 담당자**
+- 손으로 하는 일을 줄이고, **무엇을 언제 옮겼는지 기록**을 남기고 싶은 분
 
-## 설치
+## 할 수 있는 일
 
-1. 원하는 채널의 `Setup.exe`를 내려받아 실행합니다.
-2. Topper는 **지금 Windows 사용자에게만** 설치되고, 관리자 권한이 필요 없습니다. 시작 메뉴와 바탕화면에 **Topper**가 생깁니다.
+- **테넌트 연결** — 서비스 키로 테넌트를 한 번만 등록하면 됩니다. 키는 파일이 아니라 Windows에 안전하게 보관됩니다.
+- **빠르게 둘러보기** — 모든 패키지와 그 안의 내용을 한 목록에서 보고 검색할 수 있습니다.
+- **옮기기 전에 미리보기** — 새로 생기는 것, 바뀌는 것, 그대로인 것을 먼저 확인합니다. 이때는 대상 테넌트를 건드리지 않습니다.
+- **한 번에 옮기기** — 패키지 전체나 고른 항목만 옮기고, 원하면 배포까지 합니다.
+- **결과 한눈에 보기** — 항목마다 성공했는지, 확인이 필요한지 보여 주고, 실패한 것만 다시 옮길 수 있습니다.
+- **이력 남기기** — 옮긴 내역이 모두 기록되어 언제든 다시 볼 수 있습니다.
+- **자주 쓰는 경로 저장** — "DEV → QA", "QA → PRD"처럼 자주 쓰는 경로를 저장해 두고 다시 씁니다.
+- **알림 받기** — 다른 일을 하는 동안 오래 걸리는 작업이 끝나면 Windows 알림으로 알려 줍니다.
 
-> 설치 파일에 아직 코드 서명이 없어 **Windows SmartScreen** 경고가 뜰 수 있습니다.
-> **추가 정보 → 실행**을 누르면 계속 설치됩니다.
+## 기본값은 안전하게
 
-| 무엇 | 위치 |
-|---|---|
-| 앱 | `%LOCALAPPDATA%\TopperApp` |
-| 데이터(테넌트, 이력, 설정) | `%LOCALAPPDATA%\Topper` |
-| 업데이트 전 백업 | `%LOCALAPPDATA%\Topper\backups` (최근 3개 유지) |
-| 테넌트 서비스 키 | Windows 자격 증명 관리자 |
+- Topper는 **읽기 전용**으로 시작합니다. 직접 끄기 전에는 테넌트를 바꾸지 않습니다.
+- 실제로 옮길 때는 **항상 한 번 더 확인**합니다.
+- 데이터는 **내 PC에만** 저장됩니다. Topper 서버도, 가입할 계정도 없습니다.
 
-## 업데이트 방식
+## 시작하기
 
-```mermaid
-sequenceDiagram
-    participant App as Topper (설치된 앱)
-    participant Repo as topper-releases
-    App->>Repo: releases.<채널>.json + .sig
-    App->>App: 앱에 든 공개키로<br>Ed25519 서명 확인
-    alt 서명이 맞음
-        App->>Repo: 새 패키지 내려받기
-        App->>App: 서명된 목록의 SHA-256과<br>패키지 대조
-        App-->>App: "새 버전 x.y.z" 표시
-    else 서명이 없거나 틀림
-        App-->>App: 그 릴리스를 무시, 설치 안 함
-    end
-```
+1. **[Releases](https://github.com/bung-dev/topper-releases/releases)**에서 **`TopperApp-stable-Setup.exe`**를 내려받습니다.
+   새 기능을 먼저 써 보고 싶다면 *Pre-release* 표시가 있는 릴리스의 **`TopperApp-beta-Setup.exe`**를 받으세요.
+2. 실행하면 몇 초 만에 설치됩니다. 시작 메뉴와 바탕화면에 **Topper**가 생깁니다.
+3. 원본과 대상 테넌트를 등록하면 바로 쓸 수 있습니다.
 
-- Topper는 시작한 뒤 한 번, 또는 설정 화면에서 **업데이트 확인**을 누를 때 새 버전을 찾습니다.
-- 모든 릴리스의 버전 목록은 **Ed25519로 서명**됩니다. 앱은 서명이 앱에 든 공개키와 맞는 목록만 믿고, 패키지는 그 목록의 SHA-256과 같아야 합니다.
-- 새 버전이 준비되면 상단 바에 칩이 뜹니다. **다시 시작**을 누르면 바로 설치하고, **닫을 때 설치**를 누르면 다음에 Topper를 닫을 때 설치합니다.
-- 설치하기 전에 Topper는 **데이터베이스를 백업**합니다. 백업이 실패하면 설치하지 않습니다.
+> **"Windows의 PC 보호" 창이 뜰 수 있습니다.** Topper가 아직 Windows에 알려지지 않은 새 앱이기 때문입니다.
+> **추가 정보**를 누른 뒤 **실행**을 누르세요.
 
-## 릴리스에 들어 있는 파일
+## 업데이트
 
-| 파일 | 용도 |
-|---|---|
-| `TopperApp-<채널>-Setup.exe` | 설치 파일 |
-| `TopperApp-<채널>-Portable.zip` | 설치 없이 쓰는 휴대용 |
-| `TopperApp-<버전>-<채널>-full.nupkg` | 전체 업데이트 패키지 |
-| `releases.<채널>.json` | 앱이 읽는 버전 목록 |
-| `releases.<채널>.json.sig` | 버전 목록의 Ed25519 서명 |
-| `RELEASES-<채널>`, `assets.<채널>.json` | 패키징 정보 |
+다시 내려받을 필요가 없습니다. 새 버전이 나오면 창 위쪽에 **새 버전** 표시가 뜹니다.
+
+- **다시 시작** — 지금 바로 업데이트합니다.
+- **닫을 때 설치** — 다음에 Topper를 닫을 때 업데이트합니다.
+
+업데이트 전에는 데이터를 자동으로 백업하고, 정품으로 확인된 업데이트만 설치합니다.
 
 ## 제거
 
-**설정 → 앱 → 설치된 앱**에서 **Topper**를 제거합니다.
-앱 폴더는 지워지지만 `%LOCALAPPDATA%\Topper`의 데이터는 남아서, 다시 설치하면 그대로 이어서 쓸 수 있습니다. 완전히 지우려면 그 폴더를 직접 지우세요.
+**Windows 설정 → 앱 → 설치된 앱**에서 **Topper**를 찾아 **제거**를 누릅니다.
+등록한 테넌트, 이력, 설정은 남아 있어서 다시 설치하면 그대로 이어서 쓸 수 있습니다.
 
-## 요구 사항
+## 알아 두기
 
-- Windows 10 또는 11, x64
-- SAP Cloud Integration 테넌트와 GitHub(업데이트용)에 연결되는 네트워크
+- 앱 화면은 지금 한국어로만 제공됩니다.
+- SAP 테넌트에 연결되는 네트워크가 필요합니다. 업데이트를 확인하려면 GitHub에도 연결되어야 합니다.
 
 ---
 

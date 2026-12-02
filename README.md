@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="https://img.shields.io/badge/Topper-releases-1D4ED8?style=for-the-badge" alt="Topper releases">
+# Topper
 
-# Topper Releases
+**Move your SAP Cloud Integration content from one tenant to another — see the result first, then move it in one go.**
 
-**Downloads and update feed for Topper — the Windows desktop app that moves SAP Cloud Integration packages between tenants.**
+[![Download](https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&style=for-the-badge&label=Download&color=1D4ED8)](https://github.com/bung-dev/topper-releases/releases)
 
-[![Latest release](https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&style=flat-square&label=latest)](https://github.com/bung-dev/topper-releases/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D4?style=flat-square&logo=windows)](#requirements)
-[![Signed feed](https://img.shields.io/badge/update%20feed-Ed25519%20signed-16A34A?style=flat-square)](#how-updates-work)
+Windows 10 · 11 &nbsp;|&nbsp; Free to install, no admin rights &nbsp;|&nbsp; Updates itself
 
 **English** · [한국어](README.ko.md)
 
@@ -16,76 +14,62 @@
 
 ---
 
-This repository only hosts **release files**. Each release is built, packaged and signed automatically from the Topper source; nothing here is edited by hand.
+## What is Topper?
 
-## Download
+If you build integrations in **SAP Integration Suite (Cloud Integration)**, you know the routine: something is finished in DEV, and now it has to go to QA, then to production. Doing that by hand means exporting and importing each iFlow, mapping and script one by one, fixing settings, deploying, and hoping nothing was missed.
 
-Open **[Releases](https://github.com/bung-dev/topper-releases/releases)** and pick a version.
+**Topper does that move for you.** You choose where the content comes from, where it goes and what to take. Topper shows you what will change, moves everything in one run, and tells you exactly how each item went.
 
-| Channel | Tag | Installer | For |
-|---|---|---|---|
-| **Stable** | `v<x.y.z>` | `TopperApp-stable-Setup.exe` | Everyday use |
-| **Beta** | `v<x.y.z>-beta.<n>` (pre-release) | `TopperApp-beta-Setup.exe` | Trying new versions early |
+## Who is it for?
 
-An app installed from one channel only receives updates from that same channel.
+- **Integration developers and operators** who regularly move packages between DEV, QA and PRD.
+- Anyone who wants **fewer manual steps** and a **clear record** of what was moved and when.
 
-## Install
+## What you can do
 
-1. Download the `Setup.exe` of the channel you want and run it.
-2. Topper installs for **your Windows user only** — no administrator rights needed — and adds **Topper** to the Start menu and desktop.
+- **Connect your tenants** — add each tenant once with its service key. The key is stored safely in Windows, not in a file.
+- **Browse everything quickly** — see all packages and their content in one list, with search.
+- **Preview before you move** — check what will be new, what will change and what stays the same. Nothing is touched in the target yet.
+- **Move in one run** — move whole packages or just the items you pick, and deploy them if you want.
+- **See every result** — each item shows whether it succeeded or needs attention, and you can retry only the ones that failed.
+- **Keep a history** — every move is recorded, so you can always look back at what happened.
+- **Save your usual routes** — store "DEV → QA" or "QA → PRD" once and reuse it.
+- **Get notified** — Windows tells you when a long move finishes while you're doing something else.
 
-> **Windows SmartScreen** may warn about an unrecognized app, because the installer is not code-signed yet.
-> Choose **More info → Run anyway** to continue.
+## Safe by default
 
-| What | Where |
-|---|---|
-| App | `%LOCALAPPDATA%\TopperApp` |
-| Your data (tenants, history, settings) | `%LOCALAPPDATA%\Topper` |
-| Backups made before each update | `%LOCALAPPDATA%\Topper\backups` (newest 3 kept) |
-| Tenant service keys | Windows Credential Manager |
+- Topper starts in **read-only mode**: it won't change a tenant until you turn that off.
+- A real move **always asks for confirmation** first.
+- Your data stays **on your own PC**. There is no Topper server and no account to create.
 
-## How updates work
+## Get started
 
-```mermaid
-sequenceDiagram
-    participant App as Topper (installed)
-    participant Repo as topper-releases
-    App->>Repo: releases.<channel>.json + .sig
-    App->>App: Verify the Ed25519 signature<br>with the key built into the app
-    alt signature valid
-        App->>Repo: Download the new package
-        App->>App: Check the package SHA-256<br>against the signed list
-        App-->>App: Show "새 버전 x.y.z" (new version)
-    else signature missing or invalid
-        App-->>App: Ignore the release, install nothing
-    end
-```
+1. Go to **[Releases](https://github.com/bung-dev/topper-releases/releases)** and download **`TopperApp-stable-Setup.exe`**.
+   Want to try new features early? Download **`TopperApp-beta-Setup.exe`** from a release marked *Pre-release* instead.
+2. Run it. Topper installs in a few seconds. You'll find **Topper** in the Start menu and on your desktop.
+3. Add your source and target tenants, and you're ready to go.
 
-- Topper checks for a new version once after it starts, or when you press **업데이트 확인** (Check for updates) in Settings.
-- The version list of every release is **signed with Ed25519**. The app trusts a list only if its signature matches the public key built into the app, and each package must match the SHA-256 in that signed list.
-- When a new version is ready, a chip appears in the top bar. Choose **다시 시작** (Restart) to install it now, or **닫을 때 설치** (Install on close) to install it the next time you close Topper.
-- Before installing, Topper **backs up its database**. If the backup fails, the update is not installed.
+> **Windows may show a "Windows protected your PC" message**, because Topper is a new app that Windows doesn't recognize yet.
+> Click **More info**, then **Run anyway**.
 
-## What's in a release
+## Updates
 
-| File | Purpose |
-|---|---|
-| `TopperApp-<channel>-Setup.exe` | Installer |
-| `TopperApp-<channel>-Portable.zip` | Portable copy (no install) |
-| `TopperApp-<version>-<channel>-full.nupkg` | Full update package |
-| `releases.<channel>.json` | Version list read by the app |
-| `releases.<channel>.json.sig` | Ed25519 signature of the version list |
-| `RELEASES-<channel>`, `assets.<channel>.json` | Packaging metadata |
+You don't need to download Topper again. When a new version is available, a **새 버전** (new version) badge appears at the top of the window:
+
+- **다시 시작** (Restart) — update now.
+- **닫을 때 설치** (Install on close) — update the next time you close Topper.
+
+Your data is backed up automatically before every update, and Topper only installs updates that are verified as genuine.
 
 ## Uninstall
 
-Remove **Topper** from **Settings → Apps → Installed apps**.
-The app folder is removed; your data in `%LOCALAPPDATA%\Topper` is kept, so a later install picks up where you left off. Delete that folder yourself if you want a clean slate.
+Go to **Windows Settings → Apps → Installed apps**, find **Topper** and choose **Uninstall**.
+Your tenants, history and settings are kept, so if you install Topper again, everything is still there.
 
-## Requirements
+## Good to know
 
-- Windows 10 or 11, x64
-- Network access to your SAP Cloud Integration tenants and to GitHub (for updates)
+- The app is currently in Korean.
+- Topper needs a network connection to your SAP tenants. Checking for updates also needs access to GitHub.
 
 ---
 
