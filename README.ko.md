@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&sort=semver&filter=v*&label=release" alt="최신 릴리스"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10·11">
-  <img src="https://img.shields.io/badge/Linux-coming%20soon-64748B" alt="Linux 곧 제공">
+  <img src="https://img.shields.io/badge/Linux-beta-E95420" alt="Linux(베타)">
   <img src="https://img.shields.io/badge/runs-locally%2C%20no%20account-22C55E" alt="내 PC에서 동작, 계정 없음">
 </p>
 
@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-beta-2563EB?style=for-the-badge" alt="Windows용 내려받기(베타)" height="36"></a>
+  <a href="https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-linux.AppImage"><img src="https://img.shields.io/badge/Download%20for%20Linux-beta-E95420?style=for-the-badge" alt="Linux용 내려받기(베타)" height="36"></a>
   <br><sub><a href="https://github.com/bung-dev/topper-releases/releases">모든 릴리스와 릴리스 노트</a></sub>
 </p>
 
@@ -22,7 +23,7 @@
 
 ![이관 한 번의 처음부터 끝까지: 경로, 패키지, 아티팩트, 미리보기, 확인 창, 실행 중인 작업, 결과, 추적](assets/demo.gif)
 
-Topper(Transport Hopper)는 SAP Integration Suite용 데스크톱 앱입니다. Cloud Integration(CPI) 패키지와 아티팩트를 한 테넌트에서 다른 테넌트로, 예를 들어 DEV에서 QA나 PRD로 옮깁니다. 쓰기 전에 무엇이 새로 생기고, 덮이고, 그대로인지, 외부화 파라미터마다 어떤 값이 들어갈지 보여 줍니다. 그다음 이관하고, 원하면 배포까지 하고, 무엇이 어디로 갔는지 기록으로 남깁니다.
+Topper(Transport Hopper)는 SAP Integration Suite용 데스크톱 앱입니다. Windows에서 쓰고, Linux에서는 베타로 쓸 수 있습니다. Cloud Integration(CPI) 패키지와 아티팩트를 한 테넌트에서 다른 테넌트로, 예를 들어 DEV에서 QA나 PRD로 옮깁니다. 쓰기 전에 무엇이 새로 생기고, 덮이고, 그대로인지, 외부화 파라미터마다 어떤 값이 들어갈지 보여 줍니다. 그다음 이관하고, 원하면 배포까지 하고, 무엇이 어디로 갔는지 기록으로 남깁니다.
 
 위 화면은 실제 앱이고 데이터는 예시입니다.
 
@@ -66,10 +67,13 @@ iFlow, 스크립트 모음, 메시지 매핑, 값 매핑을 옮깁니다.
 
 Topper는 베타입니다. 다음이 필요합니다.
 
-- Windows 10·11(x64). Linux는 곧 제공합니다.
+- **Windows** 10·11(x64).
+- **Linux(베타)**: x86_64, Ubuntu 22.04 이상(glibc 2.35 이상), Secret Service를 제공하는 키 저장소(GNOME Keyring, KWallet 등).
 - 테넌트마다 Cloud Integration API용 서비스 키(Process Integration Runtime 인스턴스, `api` 플랜, 클라이언트 자격 증명). 키에는 통합 콘텐츠를 읽고 쓰는 권한이 있어야 하고, Topper로 배포까지 하려면 배포 권한도 있어야 합니다.
 
-1. [설치 파일을 내려받아](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe) 실행합니다. 관리자 권한은 필요 없습니다. 설치 파일에 코드 서명이 없어서 "Windows의 PC 보호" 창이 뜰 수 있습니다. **추가 정보**를 누른 뒤 **실행**을 누르면 됩니다.
+1. [Windows용](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe)이나 [Linux용](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-linux.AppImage) 파일을 내려받습니다.
+   - **Windows**: `TopperApp-beta-Setup.exe`를 실행합니다. 관리자 권한은 필요 없습니다. 설치 파일에 코드 서명이 없어서 "Windows의 PC 보호" 창이 뜰 수 있습니다. **추가 정보**를 누른 뒤 **실행**을 누르면 됩니다.
+   - **Linux**: `.AppImage` 파일에 실행 권한을 주고(파일에 `chmod +x`) 실행합니다. AppImage는 FUSE가 필요한데, Ubuntu 22.04 이상에는 기본으로 있습니다(`fuse3`). libfuse2는 필요 없습니다. FUSE를 쓸 수 없는 환경이면 `--appimage-extract-and-run`을 붙여 실행합니다.
 2. 원본과 대상 테넌트를 서비스 키로 등록합니다. Topper가 연결을 확인하고 패키지 목록을 동기화합니다.
 3. 새 이관을 시작해 경로, 패키지, 아티팩트를 고르고 미리보기를 봅니다. 여기까지는 대상에 아무것도 쓰지 않습니다.
 4. 실제로 옮길 준비가 되면 읽기 전용을 끄고 확인 창을 거쳐 이관합니다.
@@ -103,7 +107,7 @@ iFlow를 이관하면 매핑, 어댑터, Content Modifier 같은 iFlow 안의 �
 ## 개인정보와 보안
 
 - **모든 것이 내 PC에 남습니다.** Topper 서버도 계정도 없습니다. Topper는 등록한 테넌트에, 업데이트를 확인할 때 GitHub에 연결합니다.
-- **서비스 키는 Windows 자격 증명 관리자에 둡니다.** 파일에 쓰지 않습니다. 테넌트·이력·설정은 `%LOCALAPPDATA%\Topper`의 로컬 SQLite 데이터베이스에 있습니다.
+- **서비스 키는 시스템의 키 저장소에 둡니다.** Windows는 Windows 자격 증명 관리자, Linux는 Secret Service이고, 파일에 쓰지 않습니다. 테넌트·이력·설정은 로컬 SQLite 데이터베이스에 있습니다. Windows에서는 `%LOCALAPPDATA%\Topper`, Linux에서는 `~/.local/share/Topper`(`XDG_DATA_HOME`을 설정했으면 `$XDG_DATA_HOME/Topper`)입니다.
 - **로그는 가려서 씁니다.** 날짜별 로그 파일에서 비밀값, 비밀번호, 토큰, 내 홈 폴더 경로를 가립니다. 설정의 *로그 폴더 열기*로 열 수 있습니다.
 - **업데이트는 서명되어 있습니다.** 릴리스 피드는 Ed25519로 서명되어 있고 앱에 내장된 키로 검증하며, 패키지는 그 피드의 체크섬과 대조합니다. 업데이트 전에는 데이터베이스를 백업합니다.
 
@@ -131,14 +135,14 @@ Topper는 시작할 때 새 버전을 확인합니다. 준비되면 창 위쪽�
 - **다시 시작**을 누르면 지금 설치합니다.
 - **닫을 때 설치**를 누르면 다음에 Topper를 닫을 때 설치합니다.
 
-업데이트 전에는 데이터베이스를 백업합니다. 릴리스 피드의 서명이 유효하고, 내려받은 패키지가 그 피드의 체크섬과 맞을 때만 설치합니다.
+업데이트 전에는 데이터베이스를 백업합니다. 릴리스 피드의 서명이 유효하고, 내려받은 패키지가 그 피드의 체크섬과 맞을 때만 설치합니다. Windows와 Linux는 업데이트 채널이 따로 있어서(Windows는 `stable`·`beta`, Linux는 `stable-linux`·`beta-linux`) 각 시스템은 자기 패키지만 받습니다.
 
 </details>
 
 <details>
 <summary>Linux나 macOS에서 쓸 수 있나요?</summary>
 
-Linux는 x86_64용 AppImage로 곧 제공합니다. macOS용 빌드는 없습니다.
+Linux는 베타로 쓸 수 있습니다. x86_64, Ubuntu 22.04 이상(glibc 2.35 이상)용 AppImage입니다. Secret Service를 제공하는 키 저장소(GNOME Keyring, KWallet 등)가 실행 중이어야 합니다. 없으면 서비스 키를 저장하지 못해 테넌트를 등록하지 않으며, 키를 메모리나 파일에 대신 보관하지 않습니다. .deb, arm64, macOS용 빌드는 없습니다. 쓰는 데스크톱에서 잘 안 되는 것이 있으면 [Issues](https://github.com/bung-dev/topper-releases/issues)에 알려 주세요.
 
 </details>
 
@@ -152,7 +156,7 @@ Linux는 x86_64용 AppImage로 곧 제공합니다. macOS용 빌드는 없습니
 <details>
 <summary>어떻게 제거하나요?</summary>
 
-**Windows 설정 → 앱 → 설치된 앱**에서 **Topper**를 찾아 **제거**를 누릅니다. `%LOCALAPPDATA%\Topper`의 데이터는 그대로 남아서, 다시 설치하면 이어서 쓸 수 있습니다.
+Windows는 **Windows 설정 → 앱 → 설치된 앱**에서 **Topper**를 찾아 **제거**를 누릅니다. Linux는 AppImage 파일을 지웁니다. 데이터(`%LOCALAPPDATA%\Topper` 또는 `~/.local/share/Topper`)는 그대로 남아서, 다시 설치하면 이어서 쓸 수 있습니다.
 
 </details>
 

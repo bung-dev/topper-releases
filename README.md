@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&sort=semver&filter=v*&label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/Linux-coming%20soon-64748B" alt="Linux coming soon">
+  <img src="https://img.shields.io/badge/Linux-beta-E95420" alt="Linux (beta)">
   <img src="https://img.shields.io/badge/runs-locally%2C%20no%20account-22C55E" alt="Runs locally, no account">
 </p>
 
@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-beta-2563EB?style=for-the-badge" alt="Download for Windows (beta)" height="36"></a>
+  <a href="https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-linux.AppImage"><img src="https://img.shields.io/badge/Download%20for%20Linux-beta-E95420?style=for-the-badge" alt="Download for Linux (beta)" height="36"></a>
   <br><sub><a href="https://github.com/bung-dev/topper-releases/releases">All releases and release notes</a></sub>
 </p>
 
@@ -22,7 +23,7 @@
 
 ![One transport from start to finish: route, packages, artifacts, preview, confirmation, running job, result, trace](assets/demo.gif)
 
-Topper (Transport Hopper) is a desktop app for SAP Integration Suite. It copies Cloud Integration (CPI) packages and artifacts from one tenant to another, for example from DEV to QA or PRD. Before anything is written it shows what the transport will create, overwrite or leave alone, and which value every externalized parameter will end up with. Then it transports, deploys if you ask it to, and keeps a record of what went where.
+Topper (Transport Hopper) is a desktop app for SAP Integration Suite that runs on Windows and, in beta, on Linux. It copies Cloud Integration (CPI) packages and artifacts from one tenant to another, for example from DEV to QA or PRD. Before anything is written it shows what the transport will create, overwrite or leave alone, and which value every externalized parameter will end up with. Then it transports, deploys if you ask it to, and keeps a record of what went where.
 
 The screens above are from the app with sample data. The interface is in Korean; the labels this page mentions are listed under [Labels in the app](#labels-in-the-app).
 
@@ -66,10 +67,13 @@ Moves iFlows, script collections, message mappings and value mappings.
 
 Topper is in beta. You need:
 
-- Windows 10 or 11 (x64). Linux is coming soon.
+- **Windows** 10 or 11 (x64).
+- **Linux (beta)**: x86_64, Ubuntu 22.04 or later (glibc 2.35 or later), with a key store that provides Secret Service, such as GNOME Keyring or KWallet.
 - For each tenant, a service key for the Cloud Integration API (a Process Integration Runtime instance, plan `api`, client credentials). The key must be allowed to read and write integration content, and to deploy if you want Topper to deploy.
 
-1. [Download the installer](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe) and run it. It does not need admin rights. Windows may show "Windows protected your PC" because the installer is not code-signed: click **More info**, then **Run anyway**.
+1. Download Topper for [Windows](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe) or [Linux](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-linux.AppImage).
+   - **Windows**: run `TopperApp-beta-Setup.exe`. It does not need admin rights. Windows may show "Windows protected your PC" because the installer is not code-signed: click **More info**, then **Run anyway**.
+   - **Linux**: make the `.AppImage` file executable (`chmod +x` on the file) and run it. An AppImage needs FUSE, which Ubuntu 22.04 and later have by default (`fuse3`); libfuse2 is not needed. If FUSE cannot be used on your system, run the file with `--appimage-extract-and-run`.
 2. Register your source and target tenants with their service keys. Topper checks the connection and syncs the package lists.
 3. Start a new transport: choose a route, packages and artifacts, and read the preview. Up to here nothing is written to the target.
 4. When you are ready for a real transport, turn off read-only mode and go through the confirmation dialog.
@@ -103,7 +107,7 @@ An iFlow in the target tenant after a transport with *Deploy after transport* tu
 ## Privacy and security
 
 - **Everything stays on your PC.** There is no Topper server and no account. Topper talks to your tenants and, to check for updates, to GitHub.
-- **Service keys are kept in the Windows Credential Manager,** never in a file. Tenants, history and settings are in a local SQLite database in `%LOCALAPPDATA%\Topper`.
+- **Service keys are kept in the system's key store,** the Windows Credential Manager on Windows and Secret Service on Linux, never in a file. Tenants, history and settings are in a local SQLite database in `%LOCALAPPDATA%\Topper` on Windows and in `~/.local/share/Topper` on Linux (`$XDG_DATA_HOME/Topper` when `XDG_DATA_HOME` is set).
 - **Logs are redacted.** Daily log files mask secrets, passwords, tokens and your home folder path. *Open log folder* in the settings takes you to them.
 - **Updates are signed.** The release feed is signed with Ed25519 and checked against a key built into the app, and each package against the checksum in that feed. The database is backed up before every update.
 
@@ -131,14 +135,14 @@ Topper checks for a new version when it starts. When one is ready, a **New versi
 - **Restart** installs it now.
 - **Install on close** installs it the next time you close Topper.
 
-The database is backed up before every update. Topper installs an update only if the release feed carries a valid signature and the downloaded package matches the checksum in that feed.
+The database is backed up before every update. Topper installs an update only if the release feed carries a valid signature and the downloaded package matches the checksum in that feed. Windows and Linux have their own update channels (`stable` and `beta` on Windows, `stable-linux` and `beta-linux` on Linux), so each system only gets its own packages.
 
 </details>
 
 <details>
 <summary>Does it run on Linux or macOS?</summary>
 
-Linux is coming soon, as an AppImage for x86_64. There is no macOS build.
+Linux, yes, in beta, as an AppImage for x86_64 on Ubuntu 22.04 or later (glibc 2.35 or later). It needs a running key store that provides Secret Service, such as GNOME Keyring or KWallet. Without one Topper cannot save a service key and does not register the tenant; it never keeps keys in memory or in a file instead. There is no .deb, arm64 or macOS build. If something does not work on your desktop, please tell us in [Issues](https://github.com/bung-dev/topper-releases/issues).
 
 </details>
 
@@ -152,7 +156,7 @@ Not yet. The app is in Korean. The labels this page mentions are listed below.
 <details>
 <summary>How do I uninstall it?</summary>
 
-Go to **Windows Settings → Apps → Installed apps**, find **Topper** and choose **Uninstall**. The data in `%LOCALAPPDATA%\Topper` is left in place, so a later install picks up where you left off.
+On Windows, go to **Windows Settings → Apps → Installed apps**, find **Topper** and choose **Uninstall**. On Linux, delete the AppImage file. Your data (`%LOCALAPPDATA%\Topper` or `~/.local/share/Topper`) is left in place, so a later install picks up where you left off.
 
 </details>
 
