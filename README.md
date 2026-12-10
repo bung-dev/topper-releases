@@ -44,7 +44,8 @@ The screens above are from the app with sample data. The interface is in Korean;
 - **Transport and deploy in one run.** Topper deploys what it uploaded and waits for each deployment. When one fails, you get the tenant's own error message and can retry only the failed artifacts.
 - **Safe around production.** Topper starts read-only, asks for confirmation before every real transport, and wants an extra check when the target is marked as a production tenant. Only one real transport runs at a time.
 - **Know what is where.** The trace shows which version of an artifact reached which tenant, when, by whom and with which memo, and who last saved the source iFlow. The dashboard shows what is waiting to move on to the next tenant.
-- **A record you can hand over.** Every preview and transport goes into the history, every change to tenants and settings into the audit log, and any result can be exported as a single HTML file.
+- **A record you can hand over.** Every preview and transport goes into the history, and every change to tenants and settings into the audit log.
+- **Export a result as one file.** On a result in Jobs, History or Trace, click **Export**. Topper suggests saving it in your Downloads folder (`%USERPROFILE%\Downloads` on Windows, `~/Downloads` on Linux) as `topper-<source>-<target>-<yyyyMMdd-HHmm>.html`. Preview results can be exported too, as `topper-preview-<source>-<target>-<yyyyMMdd-HHmm>.html`. The file is a single HTML file with no outside resources or scripts, so it opens in a browser and can be passed on as it is. It holds the route, the kind (preview or real transport), the start and end times, the status, the count per grade, deploy, the parameter policy, the route template, the memo and the actor, and for each artifact its package, artifact, action, grade, deploy status, version and who saved the source iFlow, and for each failure its message and detail. Free text such as the memo or a failure message has its secrets masked, as in the logs.
 
 Moves iFlows, script collections, message mappings and value mappings.
 
@@ -128,6 +129,13 @@ Topper starts in read-only mode, where it can only read and preview. A real tran
 </details>
 
 <details>
+<summary>How do I share a result with someone else?</summary>
+
+Export it. Open the result in Jobs, History or Trace and click **Export**. Topper suggests saving it in your Downloads folder (`%USERPROFILE%\Downloads` on Windows, `~/Downloads` on Linux) as `topper-<source>-<target>-<yyyyMMdd-HHmm>.html`. Preview results can be exported too, as `topper-preview-<source>-<target>-<yyyyMMdd-HHmm>.html`. The file is a single HTML file with no outside resources or scripts. Send it as it is, and it opens in a browser. Free text such as the memo or a failure message has its secrets masked, as in the logs.
+
+</details>
+
+<details>
 <summary>How do updates work?</summary>
 
 Topper checks for a new version when it starts. When one is ready, a **New version** chip appears at the top of the window.
@@ -174,6 +182,8 @@ On Windows, go to **Windows Settings → Apps → Installed apps**, find **Toppe
 | Deploy after transport | 이관 뒤 배포 |
 | Retry the failed ones | 실패분 다시 이관 |
 | Some configuration values were left at the source value | 구성 값 일부가 원본 값으로 남음 |
+| Jobs | 작업 |
+| History | 이력 |
 | Trace | 추적 |
 | Export | 내보내기 |
 | Open log folder | 로그 폴더 열기 |
