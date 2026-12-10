@@ -5,7 +5,7 @@
 <h3 align="center">SAP Cloud Integration 콘텐츠를 테넌트 사이로 옮깁니다.<br>쓰기 전에 무엇이 바뀌는지 먼저 보여 줍니다.</h3>
 
 <p align="center">
-  <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&sort=semver&label=release" alt="최신 릴리스"></a>
+  <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&sort=semver&filter=v*&label=release" alt="최신 릴리스"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10·11">
   <img src="https://img.shields.io/badge/Linux-coming%20soon-64748B" alt="Linux 곧 제공">
   <img src="https://img.shields.io/badge/runs-locally%2C%20no%20account-22C55E" alt="내 PC에서 동작, 계정 없음">
@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-beta-2563EB?style=for-the-badge" alt="Windows용 내려받기(베타)" height="36"></a>
+  <br><sub><a href="https://github.com/bung-dev/topper-releases/releases">모든 릴리스와 릴리스 노트</a></sub>
 </p>
 
 <p align="center"><a href="#빠른-시작">빠른 시작</a> · <a href="#하는-일">하는 일</a> · <a href="#상황별-사용법">상황별 사용법</a> · <a href="#자주-묻는-질문">자주 묻는 질문</a> · <a href="https://github.com/bung-dev/topper-releases/issues">문제 알리기</a></p>
@@ -73,7 +74,7 @@ Topper는 베타입니다. 다음이 필요합니다.
 3. 새 이관을 시작해 경로, 패키지, 아티팩트를 고르고 미리보기를 봅니다. 여기까지는 대상에 아무것도 쓰지 않습니다.
 4. 실제로 옮길 준비가 되면 읽기 전용을 끄고 확인 창을 거쳐 이관합니다.
 
-내려받기 버튼은 항상 가장 최근 베타를 줍니다. 모든 버전과 릴리스 노트는 [Releases](https://github.com/bung-dev/topper-releases/releases)에 있습니다.
+내려받기 버튼은 가장 최근 베타를 줍니다. stable 릴리스는 아직 없습니다. 모든 버전과 릴리스 노트는 [Releases](https://github.com/bung-dev/topper-releases/releases)에 있습니다.
 
 ## 상황별 사용법
 

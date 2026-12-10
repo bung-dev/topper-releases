@@ -5,7 +5,7 @@
 <h3 align="center">Move SAP Cloud Integration content between tenants.<br>See every change before it is written.</h3>
 
 <p align="center">
-  <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&sort=semver&label=release" alt="Latest release"></a>
+  <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&sort=semver&filter=v*&label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Linux-coming%20soon-64748B" alt="Linux coming soon">
   <img src="https://img.shields.io/badge/runs-locally%2C%20no%20account-22C55E" alt="Runs locally, no account">
@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-beta-2563EB?style=for-the-badge" alt="Download for Windows (beta)" height="36"></a>
+  <br><sub><a href="https://github.com/bung-dev/topper-releases/releases">All releases and release notes</a></sub>
 </p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#when-to-use-which-option">Which option to use</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/bung-dev/topper-releases/issues">Report a problem</a></p>
@@ -73,7 +74,7 @@ Topper is in beta. You need:
 3. Start a new transport: choose a route, packages and artifacts, and read the preview. Up to here nothing is written to the target.
 4. When you are ready for a real transport, turn off read-only mode and go through the confirmation dialog.
 
-The download button always gives the newest beta. Every version, with its release notes, is under [Releases](https://github.com/bung-dev/topper-releases/releases).
+The download button gives the newest beta. There is no stable release yet. Every version, with its release notes, is under [Releases](https://github.com/bung-dev/topper-releases/releases).
 
 ## When to use which option
 
