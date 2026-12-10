@@ -2,37 +2,30 @@
   <img src="assets/banner.png" alt="Topper" width="100%">
 </p>
 
-<p align="center"><b>Move SAP Cloud Integration packages between tenants. Preview first, then transport.</b></p>
+<h3 align="center">Move SAP Cloud Integration content between tenants.<br>See every change before it is written.</h3>
 
 <p align="center">
-  <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&label=release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4" alt="Windows 10 and 11">
+  <a href="https://github.com/bung-dev/topper-releases/releases"><img src="https://img.shields.io/github/v/release/bung-dev/topper-releases?include_prereleases&sort=semver&label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/Linux-coming%20soon-64748B" alt="Linux coming soon">
+  <img src="https://img.shields.io/badge/runs-locally%2C%20no%20account-22C55E" alt="Runs locally, no account">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.ko.md">한국어</a></p>
 
-Topper (Transport Hopper) is a Windows desktop app for SAP Integration Suite. It copies Cloud Integration (CPI) packages from one tenant to another, for example from DEV to QA or PRD, and shows what the transport will change before it writes anything.
+<p align="center">
+  <a href="https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-beta-2563EB?style=for-the-badge" alt="Download for Windows (beta)" height="36"></a>
+</p>
 
-<p align="center"><b><a href="https://github.com/bung-dev/topper-releases/releases">Download for Windows</a></b> · <a href="#quick-start">Quick start</a> · <a href="#when-to-use-which-option">Which option to use</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/bung-dev/topper-releases/issues">Report a problem</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#when-to-use-which-option">Which option to use</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/bung-dev/topper-releases/issues">Report a problem</a></p>
 
-![One transport from start to finish: route, packages, artifacts, preview, confirmation, running job, result](assets/demo.gif)
+![One transport from start to finish: route, packages, artifacts, preview, confirmation, running job, result, trace](assets/demo.gif)
 
-One transport from start to finish. The screens are from the app, with sample data. The interface is in Korean, and the labels this page mentions are listed under [Labels in the app](#labels-in-the-app).
+Topper (Transport Hopper) is a desktop app for SAP Integration Suite. It copies Cloud Integration (CPI) packages and artifacts from one tenant to another, for example from DEV to QA or PRD. Before anything is written it shows what the transport will create, overwrite or leave alone, and which value every externalized parameter will end up with. Then it transports, deploys if you ask it to, and keeps a record of what went where.
 
-## Quick start
-
-Topper is in beta. You need Windows 10 or 11 (x64) and, for each tenant, a service key for the Cloud Integration API (a Process Integration Runtime instance, plan `api`, client credentials). The key must be allowed to read and write integration content, and to deploy if you want Topper to deploy.
-
-1. Download `TopperApp-stable-Setup.exe` from [Releases](https://github.com/bung-dev/topper-releases/releases) and run it. Beta versions are in the releases marked *Pre-release*, as `TopperApp-beta-Setup.exe`. The installer does not need admin rights.
-2. Register your source and target tenants with their service keys. Topper checks the connection and syncs the package lists.
-3. Start a new transport: choose a route, packages and artifacts, and read the preview. Up to here nothing is written to the target.
-4. When you are ready for a real transport, turn off read-only mode and go through the confirmation dialog.
-
-Windows may show "Windows protected your PC" because the installer is not code-signed. Click **More info**, then **Run anyway**.
+The screens above are from the app with sample data. The interface is in Korean; the labels this page mentions are listed under [Labels in the app](#labels-in-the-app).
 
 ## Why
-
-Moving integration content by hand means exporting and importing each artifact, fixing its configuration for the target, deploying one by one and checking that every deployment started. Topper does this in one run, tells you how each artifact went, and keeps a record of what was moved and when.
 
 | | By hand | With Topper |
 |---|---|---|
@@ -40,39 +33,53 @@ Moving integration content by hand means exporting and importing each artifact, 
 | What will change | You find out after the import | The preview lists it before anything is written |
 | Externalized parameters | Fix them for the target, iFlow by iFlow | Keep the target's values or copy the source's, per transport |
 | Deploying | One artifact at a time, then check each one | One switch, and Topper waits for every result |
-| Record | Your own notes | History and audit log |
+| What is where | Your own notes | A trace of every artifact across tenants, a history and an audit log |
 
-## What it does
+## Features
 
-- **Keep PRD's externalized parameters, or overwrite them with DEV's.** When you transport an iFlow you changed in DEV, everything inside it, such as mappings, adapters and content modifiers, is replaced by the DEV version. For the externalized parameters you pick one of two policies: *Copy source* (the default) overwrites them with the DEV values, and *Preserve target* keeps the values already set in PRD. The preview lists the value each parameter will end up with. Under *Preserve target*, a parameter whose DEV value changed since the last transport still follows DEV.
-- **Deploy right after the transport.** Turn on *Deploy after transport* in the confirmation dialog, and Topper deploys what it uploaded through the tenant's API and waits until each deployment has started, failed or timed out. You do not have to open the tenant and press Deploy for each artifact.
-- **A failed deployment comes with the tenant's error message.** When an iFlow fails to deploy, Topper reads the error from the tenant and shows it with that artifact's result.
-- Moves iFlows, script collections, message mappings and value mappings.
-- Previews a transport first: which artifacts are new, changed or unchanged, whether the target package exists, and which value each externalized parameter would end up with.
-- Starts in read-only mode, and asks for confirmation before every real transport.
-- Shows the progress of each artifact while a job runs. A job can be cancelled.
-- Grades every result as success, fix required, retryable or skipped, and can retry only the artifacts that failed.
-- Records every preview and transport in a history, and every change to tenants and settings in an audit log.
-- Saves the routes you use often as templates.
+- **Preview first.** See which artifacts are new, changed or unchanged, whether the target package exists, and the incoming value of every externalized parameter. Nothing is written until you confirm.
+- **Keep PRD's configuration, or take DEV's.** Pick *Preserve target* or *Copy source* per transport, or set a default on a route template.
+- **Transport and deploy in one run.** Topper deploys what it uploaded and waits for each deployment. When one fails, you get the tenant's own error message and can retry only the failed artifacts.
+- **Safe around production.** Topper starts read-only, asks for confirmation before every real transport, and wants an extra check when the target is marked as a production tenant. Only one real transport runs at a time.
+- **Know what is where.** The trace shows which version of an artifact reached which tenant, when, by whom and with which memo, and who last saved the source iFlow. The dashboard shows what is waiting to move on to the next tenant.
+- **A record you can hand over.** Every preview and transport goes into the history, every change to tenants and settings into the audit log, and any result can be exported as a single HTML file.
+
+Moves iFlows, script collections, message mappings and value mappings.
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/confirm.png" alt="Confirmation dialog"><br>Confirmation before a real transport</td>
-    <td width="50%"><img src="assets/progress.png" alt="Running job"><br>Progress of a running job</td>
+    <td width="50%"><img src="assets/dashboard.png" alt="Dashboard"><br><b>Dashboard.</b> Today's numbers, things to check and your routes.</td>
+    <td width="50%"><img src="assets/confirm.png" alt="Confirmation dialog"><br><b>Confirmation.</b> The summary, the parameter policy, deploy and the production check.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/result.png" alt="Transport result"><br>Result of each artifact</td>
-    <td width="50%"><img src="assets/history.png" alt="History"><br>History</td>
+    <td width="50%"><img src="assets/progress.png" alt="Running job"><br><b>Progress.</b> Each artifact's stage while the job runs.</td>
+    <td width="50%"><img src="assets/result.png" alt="Transport result"><br><b>Result.</b> Each artifact graded, with versions and deploy status.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/trace.png" alt="Trace"><br><b>Trace.</b> Where each artifact arrived, with memo and actor.</td>
+    <td width="50%"><img src="assets/detail.png" alt="Item detail"><br><b>Item detail.</b> Who created and last saved the source iFlow, and their comment.</td>
   </tr>
 </table>
 
-![An iFlow in the target tenant's Manage Integration Content after a transport with deploy turned on](assets/deployed.png)
+## Quick start
 
-An iFlow in the target tenant after a transport with *Deploy after transport* turned on. *Deployed By* starts with `sb-`, the client of the service key registered in Topper, so the deployment came from Topper and not from the tenant's web UI. Names, IDs, the version and the rest of the client ID are masked.
+Topper is in beta. You need:
+
+- Windows 10 or 11 (x64). Linux is coming soon.
+- For each tenant, a service key for the Cloud Integration API (a Process Integration Runtime instance, plan `api`, client credentials). The key must be allowed to read and write integration content, and to deploy if you want Topper to deploy.
+
+1. [Download the installer](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe) and run it. It does not need admin rights. Windows may show "Windows protected your PC" because the installer is not code-signed: click **More info**, then **Run anyway**.
+2. Register your source and target tenants with their service keys. Topper checks the connection and syncs the package lists.
+3. Start a new transport: choose a route, packages and artifacts, and read the preview. Up to here nothing is written to the target.
+4. When you are ready for a real transport, turn off read-only mode and go through the confirmation dialog.
+
+The download button always gives the newest beta. Every version, with its release notes, is under [Releases](https://github.com/bung-dev/topper-releases/releases).
 
 ## When to use which option
 
-Moving an iFlow comes down to two choices: the policy for externalized parameters on the preview screen (*Copy source* or *Preserve target*), and the *Deploy after transport* switch in the confirmation dialog.
+When you transport an iFlow, everything inside it, such as mappings, adapters and content modifiers, is replaced by the source version. The policy only decides its externalized parameters: *Copy source* (the default) overwrites them with the source values, and *Preserve target* keeps the values already set in the target.
+
+So moving an iFlow comes down to two choices: that policy, on the preview screen, and the *Deploy after transport* switch in the confirmation dialog.
 
 | Situation | Parameter policy | Deploy after transport |
 |---|---|---|
@@ -83,27 +90,21 @@ Moving an iFlow comes down to two choices: the policy for externalized parameter
 
 ![The preview screen. The panel on the right lists the incoming value of each externalized parameter](assets/preview.png)
 
-- **Read the "Incoming value" column in the preview before you transport.** A row where it differs from the *Target* column is a parameter this transport will change in PRD. Under *Preserve target* that still happens for a parameter whose DEV value changed since the last transport, so a value you changed only for testing in DEV shows up here.
+- **Read the "Incoming value" column before you transport.** A row where it differs from the *Target* column is a parameter this transport will change in PRD. Under *Preserve target* that still happens for a parameter whose DEV value changed since the last transport, so a value you changed only for testing in DEV shows up here.
 - **"Since the last transport" means the history on this PC.** The history is stored locally, per PC. If the same iFlow is transported from several PCs, each one compares against its own last transport. It is safer to run the transports to PRD from one PC.
 - **When a deployment fails,** open the error detail of that artifact in the result, read the tenant's message, fix the cause and send only that artifact again with *Retry the failed ones*.
 - **When a result says "some configuration values were left at the source value",** the iFlow was uploaded but not every PRD value was put back. It has not been deployed. Check the values in the tenant before you deploy it.
 
-## Labels in the app
+![An iFlow in the target tenant's Manage Integration Content after a transport with deploy turned on](assets/deployed.png)
 
-The interface is in Korean. This page uses English names for its labels. This is how they read in the app.
+An iFlow in the target tenant after a transport with *Deploy after transport* turned on. *Deployed By* starts with `sb-`, the client of the service key registered in Topper, so the deployment came from Topper and not from the tenant's web UI. Names, IDs, the version and the rest of the client ID are masked.
 
-| On this page | In the app |
-|---|---|
-| Copy source | 원본 복사 |
-| Preserve target | 대상 보존 |
-| Incoming value | 들어갈 값 |
-| Target | 대상 |
-| Deploy after transport | 이관 뒤 배포 |
-| Retry the failed ones | 실패분 다시 이관 |
-| Some configuration values were left at the source value | 구성 값 일부가 원본 값으로 남음 |
-| New version | 새 버전 |
-| Restart | 다시 시작 |
-| Install on close | 닫을 때 설치 |
+## Privacy and security
+
+- **Everything stays on your PC.** There is no Topper server and no account. Topper talks to your tenants and, to check for updates, to GitHub.
+- **Service keys are kept in the Windows Credential Manager,** never in a file. Tenants, history and settings are in a local SQLite database in `%LOCALAPPDATA%\Topper`.
+- **Logs are redacted.** Daily log files mask secrets, passwords, tokens and your home folder path. *Open log folder* in the settings takes you to them.
+- **Updates are signed.** The release feed is signed with Ed25519 and checked against a key built into the app, and each package against the checksum in that feed. The database is backed up before every update.
 
 ## FAQ
 
@@ -117,14 +118,7 @@ Those move whole packages and are set up in BTP. Topper only needs a service key
 <details>
 <summary>Is it safe to use against production?</summary>
 
-Topper starts in read-only mode, where it can only read and preview. A real transport needs read-only mode turned off and a confirmation every time, only one runs at a time, and each one is written to the history and the audit log.
-
-</details>
-
-<details>
-<summary>Does anything leave my PC?</summary>
-
-Topper connects to your tenants and, to check for updates, to GitHub. There is no Topper server and no account. Service keys are kept in the Windows Credential Manager, and tenants, history and settings in `%LOCALAPPDATA%\Topper`.
+Topper starts in read-only mode, where it can only read and preview. A real transport needs read-only mode turned off and a confirmation every time. A tenant marked as production needs one more check in that dialog, and copying the source's configuration into it comes with a warning. Only one real transport runs at a time, and each one is written to the history and the audit log.
 
 </details>
 
@@ -141,22 +135,54 @@ The database is backed up before every update. Topper installs an update only if
 </details>
 
 <details>
-<summary>How do I uninstall it?</summary>
+<summary>Does it run on Linux or macOS?</summary>
 
-Go to **Windows Settings → Apps → Installed apps**, find **Topper** and choose **Uninstall**. The data in `%LOCALAPPDATA%\Topper` is left in place, so a later install picks up where you left off.
+Linux is coming soon, as an AppImage for x86_64. There is no macOS build.
 
 </details>
 
 <details>
 <summary>Is there an English interface?</summary>
 
-Not yet. The app is in Korean.
+Not yet. The app is in Korean. The labels this page mentions are listed below.
+
+</details>
+
+<details>
+<summary>How do I uninstall it?</summary>
+
+Go to **Windows Settings → Apps → Installed apps**, find **Topper** and choose **Uninstall**. The data in `%LOCALAPPDATA%\Topper` is left in place, so a later install picks up where you left off.
+
+</details>
+
+## Labels in the app
+
+<details>
+<summary>The interface is in Korean. This is how the labels on this page read in the app.</summary>
+
+| On this page | In the app |
+|---|---|
+| Copy source | 원본 복사 |
+| Preserve target | 대상 보존 |
+| Incoming value | 들어갈 값 |
+| Target | 대상 |
+| Deploy after transport | 이관 뒤 배포 |
+| Retry the failed ones | 실패분 다시 이관 |
+| Some configuration values were left at the source value | 구성 값 일부가 원본 값으로 남음 |
+| Trace | 추적 |
+| Export | 내보내기 |
+| Open log folder | 로그 폴더 열기 |
+| New version | 새 버전 |
+| Restart | 다시 시작 |
+| Install on close | 닫을 때 설치 |
 
 </details>
 
 ## Feedback
 
-Bug reports and feature requests are welcome in [Issues](https://github.com/bung-dev/topper-releases/issues). If Topper saves you time, a star helps other CPI developers find it.
+Bug reports and feature requests are welcome in [Issues](https://github.com/bung-dev/topper-releases/issues). If Topper saves you an afternoon of exports and imports, a ⭐ helps other CPI developers find it.
+
+This repository holds the releases. The source code is not public.
 
 ## Disclaimer
 
