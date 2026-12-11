@@ -42,16 +42,16 @@ The screens above are from the app with sample data. The interface is in Korean;
 - **Preview first.** See which artifacts are new, changed or unchanged, whether the target package exists, and the incoming value of every externalized parameter. Nothing is written until you confirm.
 - **Keep PRD's configuration, or take DEV's.** Pick *Preserve target* or *Copy source* per transport, or set a default on a route template.
 - **Transport and deploy in one run.** Topper deploys what it uploaded and waits for each deployment. When one fails, you get the tenant's own error message and can retry only the failed artifacts.
-- **Safe around production.** Topper starts read-only, asks for confirmation before every real transport, and wants an extra check when the target is marked as a production tenant. Only one real transport runs at a time.
+- **Safe around production.** Topper starts read-only, asks for confirmation before every transport, and wants an extra check when the target is marked as a production tenant. Only one transport runs at a time.
 - **Know what is where.** The trace shows which version of an artifact reached which tenant, when, by whom and with which memo, and who last saved the source iFlow. The dashboard shows what is waiting to move on to the next tenant.
 - **A record you can hand over.** Every preview and transport goes into the history, and every change to tenants and settings into the audit log.
-- **Export a result as one file.** On a result in Jobs, History or Trace, click **Export**. Topper suggests saving it in your Downloads folder (`%USERPROFILE%\Downloads` on Windows, `~/Downloads` on Linux) as `topper-<source>-<target>-<yyyyMMdd-HHmm>.html`. Preview results can be exported too, as `topper-preview-<source>-<target>-<yyyyMMdd-HHmm>.html`. The file is a single HTML file with no outside resources or scripts, so it opens in a browser and can be passed on as it is. It holds the route, the kind (preview or real transport), the start and end times, the status, the count per grade, deploy, the parameter policy, the route template, the memo and the actor, and for each artifact its package, artifact, action, grade, deploy status, version and who saved the source iFlow, and for each failure its message and detail. Free text such as the memo or a failure message has its secrets masked, as in the logs.
+- **Export a result as one file.** Save a transport or preview result as a single HTML file with no outside resources or scripts, so it opens in a browser and can be passed on as it is. What it holds is in the [FAQ](#faq).
 
 Moves iFlows, script collections, message mappings and value mappings.
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/dashboard.png" alt="Dashboard"><br><b>Dashboard.</b> Today's numbers, things to check and your routes.</td>
+    <td width="50%"><img src="assets/dashboard.png" alt="Dashboard"><br><b>Dashboard.</b> Today's numbers, things to check, your routes and recent jobs.</td>
     <td width="50%"><img src="assets/confirm.png" alt="Confirmation dialog"><br><b>Confirmation.</b> The summary, the parameter policy, deploy and the production check.</td>
   </tr>
   <tr>
@@ -69,7 +69,7 @@ Moves iFlows, script collections, message mappings and value mappings.
 Topper is in beta. You need:
 
 - **Windows** 10 or 11 (x64).
-- **Linux (beta)**: x86_64, Ubuntu 22.04 or later (glibc 2.35 or later), with a key store that provides Secret Service, such as GNOME Keyring or KWallet.
+- **Linux (beta)**: x86_64, Ubuntu 22.04 or later (glibc 2.35 or later), with a system keyring such as GNOME Keyring or KWallet.
 - For each tenant, a service key for the Cloud Integration API (a Process Integration Runtime instance, plan `api`, client credentials). The key must be allowed to read and write integration content, and to deploy if you want Topper to deploy.
 
 1. Download Topper for [Windows](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-Setup.exe) or [Linux](https://github.com/bung-dev/topper-releases/releases/download/latest-beta/TopperApp-beta-linux.AppImage).
@@ -77,7 +77,7 @@ Topper is in beta. You need:
    - **Linux**: make the `.AppImage` file executable (`chmod +x` on the file) and run it. An AppImage needs FUSE, which Ubuntu 22.04 and later have by default (`fuse3`); libfuse2 is not needed. If FUSE cannot be used on your system, run the file with `--appimage-extract-and-run`.
 2. Register your source and target tenants with their service keys. Topper checks the connection and syncs the package lists.
 3. Start a new transport: choose a route, packages and artifacts, and read the preview. Up to here nothing is written to the target.
-4. When you are ready for a real transport, turn off read-only mode and go through the confirmation dialog.
+4. When you are ready to transport, turn off read-only mode and go through the confirmation dialog.
 
 The download button gives the newest beta. There is no stable release yet. Every version, with its release notes, is under [Releases](https://github.com/bung-dev/topper-releases/releases).
 
@@ -98,7 +98,7 @@ So moving an iFlow comes down to two choices: that policy, on the preview screen
 
 - **Read the "Incoming value" column before you transport.** A row where it differs from the *Target* column is a parameter this transport will change in PRD. Under *Preserve target* that still happens for a parameter whose DEV value changed since the last transport, so a value you changed only for testing in DEV shows up here.
 - **"Since the last transport" means the history on this PC.** The history is stored locally, per PC. If the same iFlow is transported from several PCs, each one compares against its own last transport. It is safer to run the transports to PRD from one PC.
-- **When a deployment fails,** open the error detail of that artifact in the result, read the tenant's message, fix the cause and send only that artifact again with *Retry the failed ones*.
+- **When a deployment fails,** open the error detail of that artifact in the result, read the tenant's message, fix the cause and send only that artifact again with *Retry failed items*.
 - **When a result says "some configuration values were left at the source value",** the iFlow was uploaded but not every PRD value was put back. It has not been deployed. Check the values in the tenant before you deploy it.
 
 ![An iFlow in the target tenant's Manage Integration Content after a transport with deploy turned on](assets/deployed.png)
@@ -108,7 +108,7 @@ An iFlow in the target tenant after a transport with *Deploy after transport* tu
 ## Privacy and security
 
 - **Everything stays on your PC.** There is no Topper server and no account. Topper talks to your tenants and, to check for updates, to GitHub.
-- **Service keys are kept in the system's key store,** the Windows Credential Manager on Windows and Secret Service on Linux, never in a file. Tenants, history and settings are in a local SQLite database in `%LOCALAPPDATA%\Topper` on Windows and in `~/.local/share/Topper` on Linux (`$XDG_DATA_HOME/Topper` when `XDG_DATA_HOME` is set).
+- **Service keys are kept in the system's key store,** the Windows Credential Manager on Windows and the system keyring (Secret Service) on Linux, never in a file. Tenants, history and settings are in a local SQLite database in `%LOCALAPPDATA%\Topper` on Windows and in `~/.local/share/Topper` on Linux (`$XDG_DATA_HOME/Topper` when `XDG_DATA_HOME` is set).
 - **Logs are redacted.** Daily log files mask secrets, passwords, tokens and your home folder path. *Open log folder* in the settings takes you to them.
 - **Updates are signed.** The release feed is signed with Ed25519 and checked against a key built into the app, and each package against the checksum in that feed. The database is backed up before every update.
 
@@ -124,14 +124,16 @@ Those move whole packages and are set up in BTP. Topper only needs a service key
 <details>
 <summary>Is it safe to use against production?</summary>
 
-Topper starts in read-only mode, where it can only read and preview. A real transport needs read-only mode turned off and a confirmation every time. A tenant marked as production needs one more check in that dialog, and copying the source's configuration into it comes with a warning. Only one real transport runs at a time, and each one is written to the history and the audit log.
+Topper starts in read-only mode, where it can only read and preview. A transport needs read-only mode turned off and a confirmation every time. A tenant marked as production needs one more check in that dialog, and overwriting its configuration with the source values comes with a warning. Only one transport runs at a time, and each one is written to the history and the audit log.
 
 </details>
 
 <details>
 <summary>How do I share a result with someone else?</summary>
 
-Export it. Open the result in Jobs, History or Trace and click **Export**. Topper suggests saving it in your Downloads folder (`%USERPROFILE%\Downloads` on Windows, `~/Downloads` on Linux) as `topper-<source>-<target>-<yyyyMMdd-HHmm>.html`. Preview results can be exported too, as `topper-preview-<source>-<target>-<yyyyMMdd-HHmm>.html`. The file is a single HTML file with no outside resources or scripts. Send it as it is, and it opens in a browser. Free text such as the memo or a failure message has its secrets masked, as in the logs.
+Open the result in Jobs, History or Trace and click **Export**. Topper suggests saving it in your Downloads folder (`%USERPROFILE%\Downloads` on Windows, `~/Downloads` on Linux) as `topper-<source>-<target>-<yyyyMMdd-HHmm>.html`, or `topper-preview-<source>-<target>-<yyyyMMdd-HHmm>.html` for a preview. The file is a single HTML file with no outside resources or scripts, so you can send it as it is and it opens in a browser.
+
+It holds the route, the kind (preview or transport), the start and end times, the status, the count per grade, deploy, the parameter policy, the route template, the memo and the actor. For each artifact it lists the package, artifact, action, grade, deploy status, version and who saved the source iFlow, and for each failure the error message and detail. Free text such as the memo or an error message has its secrets masked, as in the logs.
 
 </details>
 
@@ -150,7 +152,7 @@ The database is backed up before every update. Topper installs an update only if
 <details>
 <summary>Does it run on Linux or macOS?</summary>
 
-Linux, yes, in beta, as an AppImage for x86_64 on Ubuntu 22.04 or later (glibc 2.35 or later). It needs a running key store that provides Secret Service, such as GNOME Keyring or KWallet. Without one Topper cannot save a service key and does not register the tenant; it never keeps keys in memory or in a file instead. There is no .deb, arm64 or macOS build. If something does not work on your desktop, please tell us in [Issues](https://github.com/bung-dev/topper-releases/issues).
+Linux, yes, in beta, as an AppImage for x86_64 on Ubuntu 22.04 or later (glibc 2.35 or later). It needs a running system keyring such as GNOME Keyring or KWallet. Without one Topper cannot save a service key and does not register the tenant; it never keeps keys in memory or in a file instead. There is no .deb, arm64 or macOS build. If something does not work on your desktop, please tell us in [Issues](https://github.com/bung-dev/topper-releases/issues).
 
 </details>
 
@@ -179,13 +181,16 @@ On Windows, go to **Windows Settings → Apps → Installed apps**, find **Toppe
 | Preserve target | 대상 보존 |
 | Incoming value | 들어갈 값 |
 | Target | 대상 |
-| Deploy after transport | 이관 뒤 배포 |
-| Retry the failed ones | 실패분 다시 이관 |
+| Deploy after transport | 이관 후 배포 |
+| Retry failed items | 실패 항목 다시 이관 |
 | Some configuration values were left at the source value | 구성 값 일부가 원본 값으로 남음 |
 | Jobs | 작업 |
 | History | 이력 |
 | Trace | 추적 |
 | Export | 내보내기 |
+| Read-only | 읽기 전용 |
+| Production check | 운영 확인 |
+| Audit log | 감사 로그 |
 | Open log folder | 로그 폴더 열기 |
 | New version | 새 버전 |
 | Restart | 다시 시작 |
